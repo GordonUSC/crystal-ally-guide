@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>A Warm Guide for Crystal</title>
+<style>
+  :root{
+    --p1:#7c5cff; --p2:#ff6fae; --p3:#ffb347; --p4:#43d9c8; --p5:#5aa9ff;
+    --ink:#2a2440; --soft:#6b6486; --paper:#fffdf9; --card:#ffffff;
+    --line:#efe9ff; --good:#2e9e7b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--paper); line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px}
+  /* HERO */
+  header{
+    position:relative; overflow:hidden; text-align:center; padding:64px 20px 56px;
+    background:
+      radial-gradient(1200px 400px at 20% -10%, rgba(124,92,255,.20), transparent 60%),
+      radial-gradient(1000px 400px at 90% 0%, rgba(255,111,174,.22), transparent 55%),
+      linear-gradient(135deg,#fff8fd 0%,#f4f0ff 55%,#eefbf9 100%);
+  }
+  .rainbow-bar{height:8px;width:100%;
+    background:linear-gradient(90deg,var(--p2),var(--p3),#ffe14d,var(--p4),var(--p5),var(--p1));
+    position:fixed;top:0;left:0;z-index:99}
+  header .kicker{letter-spacing:.22em; text-transform:uppercase; font-size:12px; font-weight:700; color:var(--p1)}
+  header h1{font-size:clamp(30px,6vw,46px); margin:.25em 0 .1em; line-height:1.12}
+  header h1 span{background:linear-gradient(90deg,var(--p1),var(--p2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+  header p.sub{font-size:18px; color:var(--soft); max-width:560px; margin:12px auto 0}
+  .hearts{font-size:26px; margin-top:18px; letter-spacing:6px}
+  /* SECTION */
+  section{padding:44px 0}
+  h2{font-size:26px; margin:0 0 6px; display:flex; align-items:center; gap:10px}
+  h2 .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+  .lead{color:var(--soft); margin:0 0 22px; font-size:17px}
+  /* CARD */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 22px;
+    box-shadow:0 8px 26px rgba(90,60,160,.06); margin-bottom:16px}
+  .callout{border:none; color:#fff; background:linear-gradient(135deg,var(--p1),var(--p2))}
+  .callout h3{margin:0 0 6px; font-size:20px}
+  .callout p{margin:0; opacity:.96}
+  /* ASK BOX */
+  .ask{background:linear-gradient(135deg,#fff,#fbf7ff); border:2px solid var(--line); border-radius:22px; padding:24px}
+  .ask input{width:100%; font-size:17px; padding:15px 16px; border:2px solid var(--line); border-radius:14px; outline:none; font-family:inherit}
+  .ask input:focus{border-color:var(--p1)}
+  .askbtn{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap}
+  button.b{border:none; cursor:pointer; font-family:inherit; font-weight:700; font-size:15px; padding:13px 20px; border-radius:14px; color:#fff;
+    background:linear-gradient(135deg,var(--p1),var(--p5)); transition:transform .12s, filter .12s}
+  button.b:hover{transform:translateY(-1px); filter:brightness(1.05)}
+  button.b.ghost{background:#fff; color:var(--p1); border:2px solid var(--p1)}
+  #answer{margin-top:18px}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .chip{background:#f3efff; color:var(--p1); border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-size:13.5px; cursor:pointer; font-weight:600}
+  .chip:hover{background:var(--p1); color:#fff}
+  .ansCard{border-left:5px solid var(--p2); background:#fff; border-radius:14px; padding:16px 18px; box-shadow:0 6px 20px rgba(90,60,160,.07); animation:pop .25s ease}
+  @keyframes pop{from{opacity:0; transform:translateY(6px)}to{opacity:1;transform:none}}
+  .ansCard h4{margin:0 0 6px; font-size:17px; color:var(--ink)}
+  .ansCard p{margin:0 0 8px}
+  /* ACCORDION / GLOSSARY */
+  details{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:2px 18px; margin-bottom:10px; transition:box-shadow .2s}
+  details[open]{box-shadow:0 8px 24px rgba(90,60,160,.08)}
+  summary{cursor:pointer; font-weight:700; font-size:16.5px; padding:14px 0; list-style:none; display:flex; align-items:center; gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary .em{font-size:20px}
+  summary::after{content:"+"; margin-left:auto; color:var(--p1); font-size:22px; font-weight:700; transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details .body{padding:0 0 16px; color:var(--ink)}
+  details .body p{margin:.2em 0 .7em}
+  .tag{display:inline-block; font-size:12px; font-weight:700; color:var(--good); background:#e7f7f0; padding:2px 9px; border-radius:8px; margin-bottom:6px}
+  /* DO LIST */
+  .do{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px dashed var(--line)}
+  .do:last-child{border-bottom:none}
+  .do .ic{font-size:22px; flex:0 0 auto}
+  .do b{color:var(--ink)}
+  /* RESOURCES */
+  .res{display:grid; grid-template-columns:1fr; gap:12px}
+  @media(min-width:620px){.res{grid-template-columns:1fr 1fr}}
+  .rcard{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px}
+  .rcard h4{margin:0 0 4px; font-size:16.5px}
+  .rcard .num{font-size:20px; font-weight:800; color:var(--p1); letter-spacing:.5px}
+  .rcard p{margin:6px 0 0; font-size:14.5px; color:var(--soft)}
+  .rcard a{color:var(--p1); font-weight:700; text-decoration:none}
+  .rcard a:hover{text-decoration:underline}
+  .local{border:2px solid var(--p4); background:linear-gradient(135deg,#fff,#effefb)}
+  .local .num,.local h4 span{color:var(--good)}
+  /* CLOSING */
+  .note{background:linear-gradient(135deg,#2a2440,#3a2f5c); color:#fff; border-radius:22px; padding:30px 28px; text-align:center}
+  .note h3{margin:0 0 10px; font-size:22px}
+  .note p{margin:0 auto 10px; max-width:520px; opacity:.94}
+  .sig{font-size:20px; font-weight:700; background:linear-gradient(90deg,var(--p3),var(--p2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; margin-top:8px}
+  footer{text-align:center; color:var(--soft); font-size:13px; padding:30px 20px 50px}
+  .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(120px); background:var(--ink); color:#fff; padding:12px 20px; border-radius:12px; font-size:14px; z-index:100; transition:transform .3s}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="rainbow-bar"></div>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Made for you, with love</div>
+    <h1>A Warm Guide for <span>Crystal</span></h1>
+    <p class="sub">Everything a caring mom needs to show up for the transgender and genderqueer kids in her children's world. Gentle, judgment free, and always here when you need it.</p>
+    <div class="hearts">💜 💗 🧡 💛 💚 💙</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- OPENING REASSURANCE -->
+  <section style="padding-top:40px">
+    <div class="card callout">
+      <h3>First, a deep breath.</h3>
+      <p>You are already doing the most important thing there is: you care, and you showed up to learn. Kids do not need a perfect adult. They need a safe one. That is you. The rest of this page is just tools, and you can take it one small piece at a time.</p>
+    </div>
+  </section>
+
+  <!-- ASK ANYTHING -->
+  <section id="ask">
+    <h2><span class="dot" style="background:var(--p1)"></span> Ask me anything</h2>
+    <p class="lead">Type a real question the way you would say it out loud. No question is too small or too basic. This little helper searches a library of gentle answers written just for parents like you.</p>
+    <div class="ask">
+      <input id="q" type="text" placeholder="e.g. What do I do if I use the wrong pronoun?" autocomplete="off" />
+      <div class="askbtn">
+        <button class="b" onclick="answer()">💡 Get a gentle answer</button>
+        <button class="b ghost" onclick="sendToGordon()">💬 Send this to Gordon &amp; Darby</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="answer"></div>
+    </div>
+  </section>
+
+  <!-- WORDS, GENTLY -->
+  <section id="words">
+    <h2><span class="dot" style="background:var(--p2)"></span> The words, explained kindly</h2>
+    <p class="lead">Tap any word to open it. There is no quiz at the end. If a term feels new, that is completely okay, everyone started exactly where you are.</p>
+
+    <details><summary><span class="em">🌱</span> Transgender</summary><div class="body">
+      <span class="tag">In plain words</span>
+      <p>Someone whose gender is different from what people assumed when they were born. A person told "you're a boy" as a baby who knows she is a girl, for example. It is simply about who a person truly is.</p>
+    </div></details>
+
+    <details><summary><span class="em">🌈</span> Genderqueer &amp; Nonbinary</summary><div class="body">
+      <span class="tag">In plain words</span>
+      <p>Not everyone feels fully like "a boy" or "a girl." Some people are a bit of both, somewhere in between, or neither. "Nonbinary" and "genderqueer" are warm umbrella words for that. It is real, it is settled science that gender is a spectrum, and for many kids it is a relief to finally have a word for how they always felt.</p>
+    </div></details>
+
+    <details><summary><span class="em">💬</span> Pronouns (she / he / they)</summary><div class="body">
+      <span class="tag">In plain words</span>
+      <p>Just the little words we use instead of a name: "she went home," "they did great." Using someone's pronoun is one of the simplest, kindest gifts you can give. "They" for one person is grammatically fine and has been used that way for centuries.</p>
+    </div></details>
+
+    <details><summary><span class="em">✨</span> Chosen name</summary><div class="body">
+      <span class="tag">In plain words</span>
+      <p>A name a person picks that fits who they are. Using it, even if it is different from the name you first knew, tells a kid "I see the real you." That is a huge deal to a young person.</p>
+    </div></details>
+
+    <details><summary><span class="em">🏡</span> Cisgender</summary><div class="body">
+      <span class="tag">In plain words</span>
+      <p>Just a word for people whose gender matches what they were assigned at birth. If that is you, you are cisgender. It is not a loaded term, it simply means "not transgender," the way "left handed" pairs with "right handed."</p>
+    </div></details>
+
+    <details><summary><span class="em">🤝</span> Ally</summary><div class="body">
+      <span class="tag">In plain words</span>
+      <p>Someone who is not transgender themselves but stands beside those who are, with warmth and backup. By reading this page, you are already becoming a wonderful one.</p>
+    </div></details>
+
+    <details><summary><span class="em">🎈</span> Coming out</summary><div class="body">
+      <span class="tag">In plain words</span>
+      <p>When a person shares who they are with others. It is a moment of trust. If a child comes out to you, they handed you something precious. The best first response is simple: "Thank you for telling me. I'm glad you did."</p>
+    </div></details>
+  </section>
+
+  <!-- LITTLE MOVES -->
+  <section id="moves">
+    <h2><span class="dot" style="background:var(--p3)"></span> Small moves that mean everything</h2>
+    <p class="lead">You do not need grand gestures. Kids remember the tiny, steady signals that your home is a safe one.</p>
+    <div class="card">
+      <div class="do"><div class="ic">🗣️</div><div><b>Use their name and pronouns, simply and warmly.</b> No big announcement. Just do it naturally, the way you would with anyone.</div></div>
+      <div class="do"><div class="ic">👂</div><div><b>Follow the child's lead.</b> They are the expert on themselves. Ask "how can I make this fun and comfortable for you?" and believe the answer.</div></div>
+      <div class="do"><div class="ic">🍪</div><div><b>Keep your house a normal, happy hangout.</b> Snacks, games, a warm welcome. Belonging is built in ordinary moments, not serious talks.</div></div>
+      <div class="do"><div class="ic">🛡️</div><div><b>Have their back if someone is unkind.</b> A calm "we use everyone's real name here" from a grown-up lands hard, in the best way.</div></div>
+      <div class="do"><div class="ic">🔒</div><div><b>Let them own their own story.</b> Do not share that a child is transgender with other parents unless the child and their family are okay with it. Their news, their timing.</div></div>
+      <div class="do"><div class="ic">💗</div><div><b>Model easy acceptance for your own boys.</b> When you treat it as no big deal, they learn kindness is just how the family rolls.</div></div>
+    </div>
+  </section>
+
+  <!-- WHEN YOU SLIP -->
+  <section id="slip">
+    <h2><span class="dot" style="background:var(--p4)"></span> When you slip up (you will, and it is okay)</h2>
+    <div class="card">
+      <p style="margin-top:0"><b>Every single ally gets a name or pronoun wrong sometimes.</b> It is not a failure, it is being human. What matters is what you do next, and the good news is it is easy:</p>
+      <div class="do"><div class="ic">1️⃣</div><div><b>Correct it quickly.</b> "She, sorry, she made the team." Fix and move on.</div></div>
+      <div class="do"><div class="ic">2️⃣</div><div><b>Keep it light.</b> A long apology puts the child in the position of comforting you. A five second fix is kinder than a five minute sorry.</div></div>
+      <div class="do"><div class="ic">3️⃣</div><div><b>Try again next time.</b> Practice is how it becomes natural. Kids can feel your effort, and effort is what they remember.</div></div>
+      <p style="margin-bottom:0">Progress, not perfection. Always.</p>
+    </div>
+  </section>
+
+  <!-- COMMON QUESTIONS (accordion, always visible even without search) -->
+  <section id="faq">
+    <h2><span class="dot" style="background:var(--p5)"></span> Questions parents ask most</h2>
+    <p class="lead">The everyday worries, answered warmly. Tap to open.</p>
+    <div id="faqlist"></div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="help">
+    <h2><span class="dot" style="background:var(--p1)"></span> People who are ready to help</h2>
+    <p class="lead">You are not alone in this, and you do not have to have every answer. Real humans, right in Wisconsin and beyond, do this every day.</p>
+
+    <div class="res">
+      <div class="rcard local">
+        <h4>🧀 GSAFE <span>(right near you)</span></h4>
+        <p>Madison based Wisconsin nonprofit supporting LGBTQ+ youth, families, and schools. Trainings and warm guidance for families, practically in your backyard.</p>
+        <p><a href="https://gsafewi.org" target="_blank" rel="noopener">gsafewi.org</a></p>
+      </div>
+      <div class="rcard local">
+        <h4>🫂 PFLAG <span>Wisconsin</span></h4>
+        <p>The largest group for families and allies of LGBTQ+ people, with local Wisconsin chapters. Parents helping parents, no judgment.</p>
+        <p><a href="https://pflag.org/find-a-chapter/" target="_blank" rel="noopener">pflag.org / find a chapter</a></p>
+      </div>
+      <div class="rcard">
+        <h4>💛 The Trevor Project</h4>
+        <p>24/7 support for LGBTQ+ young people. Free and confidential, always. Good to have on hand for any youth who is struggling.</p>
+        <div class="num">1-866-488-7386</div>
+        <p>Text START to 678-678 · <a href="https://thetrevorproject.org/get-help/" target="_blank" rel="noopener">thetrevorproject.org</a></p>
+      </div>
+      <div class="rcard">
+        <h4>🏳️‍⚧️ Trans Lifeline</h4>
+        <p>Peer support run by and for transgender people. Consent based, they will not call emergency services without you asking.</p>
+        <div class="num">1-877-565-8860</div>
+        <p><a href="https://translifeline.org" target="_blank" rel="noopener">translifeline.org</a></p>
+      </div>
+      <div class="rcard">
+        <h4>🌍 Gender Spectrum</h4>
+        <p>Wonderful, calm resources for families raising and supporting gender diverse kids. Great articles for parents.</p>
+        <p><a href="https://genderspectrum.org" target="_blank" rel="noopener">genderspectrum.org</a></p>
+      </div>
+      <div class="rcard">
+        <h4>📞 988 Lifeline</h4>
+        <p>For anyone in crisis, any reason, any time. Call or text 988 to reach a caring, trained person right away.</p>
+        <div class="num">Call or text 988</div>
+        <p><a href="https://988lifeline.org" target="_blank" rel="noopener">988lifeline.org</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section id="books">
+    <h2><span class="dot" style="background:var(--p2)"></span> A few lovely books to share</h2>
+    <p class="lead">Stories are a gentle way for the whole family to learn together, kids included.</p>
+    <div class="card">
+      <div class="do"><div class="ic">📕</div><div><b>It Feels Good to Be Yourself</b> by Theresa Thorn. A sweet picture book that explains gender to little ones with warmth and color.</div></div>
+      <div class="do"><div class="ic">📗</div><div><b>The Every Body Book</b> by Rachel E. Simon. Friendly, inclusive, and kid ready.</div></div>
+      <div class="do"><div class="ic">📘</div><div><b>The Transgender Teen</b> by Stephanie Brill &amp; Lisa Kenney. A calm, thorough guide for parents who want to go deeper.</div></div>
+      <div class="do"><div class="ic">📙</div><div><b>Beyond Magenta</b> by Susan Kuklin. Real young voices, in their own words. Good for older kids and grown-ups both.</div></div>
+    </div>
+  </section>
+
+  <!-- CLOSING NOTE FROM GORDON -->
+  <section id="close">
+    <div class="note">
+      <h3>A note from Gordon 💜</h3>
+      <p>Crystal, the fact that you want to do this, to hold space for these kids and make them feel at home, is exactly the heart I have always loved about you and the whole Francksen crew.</p>
+      <p>You do not have to get it all right. You just have to keep being the safe, warm, welcoming person you already are. The kids in your world are so lucky to have you. And any time you have a question, you have me and Darby a text away.</p>
+      <div class="sig">LYMI, Gordon</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Made with love by Darby, Gordon's AI, July 2026. Private page, just for you. 🌈
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Q&A LIBRARY ---------- */
+const QA = [
+  {k:["wrong pronoun","messed up pronoun","slip","said wrong","misgender","mistake","wrong name","mess up","screw up"],
+   t:"If you use the wrong pronoun or name",
+   a:"Totally normal, and easy to handle. Correct yourself quickly and lightly (\"he, sorry, he\"), then keep going. Skip the long apology, it makes the child comfort you. A quick fix plus real effort next time is exactly right. You are doing great."},
+  {k:["pronoun","what pronoun","which pronoun","ask pronoun","how do i know pronoun"],
+   t:"How do I know what pronouns to use?",
+   a:"The kindest way is to gently follow the child's lead, or ask casually: \"What name and pronouns should I use for you?\" You can also share yours first: \"I'm Crystal, I use she and her.\" It signals your home is a safe place to answer honestly."},
+  {k:["come out","came out","told me","confided","trusted me","disclosed"],
+   t:"A child just came out to me. What do I say?",
+   a:"Lead with warmth: \"Thank you for telling me, I'm really glad you did. I've got you.\" That is all they need in the moment. You do not have to have every answer. Let them steer how much more they want to share, and keep it private unless they say otherwise."},
+  {k:["my kids","my sons","my boys","explain to my children","talk to my kids","tell my kids","james","oscar","henry"],
+   t:"How do I explain this to my own kids?",
+   a:"Keep it simple and no big deal: \"Some people are boys, some are girls, and some are a bit of both or neither, and we use the name and words that feel right to them. That's just being kind.\" Kids handle this beautifully when the grown-ups treat it as ordinary. Your calm is the lesson."},
+  {k:["scared","nervous","afraid","worried","wrong thing","offend","overwhelmed","don't know"],
+   t:"I'm nervous I'll say the wrong thing",
+   a:"That nervousness just means you care, which is lovely. Here is the secret: kids are not grading you, they can feel warmth a mile away. Lead with kindness, keep your name-and-pronoun effort steady, and forgive yourself for small slips. Safe beats perfect every time."},
+  {k:["parents","other parents","family","grandparents","husband","relatives","people don't understand","pushback","disagree"],
+   t:"What about other adults who don't understand?",
+   a:"You cannot change everyone, and that is okay. In your own home, you set the tone: \"In this house we use everyone's real name.\" Calm and firm. You do not need to win a debate, you just need to keep your space safe. PFLAG (in the resources below) is wonderful for talking through family tension."},
+  {k:["bathroom","restroom","sleepover","stay over","which room","logistics"],
+   t:"What about bathrooms, sleepovers, logistics?",
+   a:"Simplest rule: ask the child and their parents what feels comfortable, and follow it, no fuss. Kids usually just want to be treated like everyone else. When in doubt, a quiet \"what works best for you?\" solves almost everything."},
+  {k:["is it real","phase","too young","sure","confused","just a phase","attention"],
+   t:"Is a young person really old enough to know?",
+   a:"Yes. Kids often know their gender early, the same way any child does. Being supported does not make a child transgender, it just makes them safer and happier. And feeling loved and accepted has never harmed a single kid. When in doubt, choose warmth."},
+  {k:["mental health","sad","depressed","struggling","hurt","self harm","crisis","suicidal","safe"],
+   t:"What if a kid seems to be really struggling?",
+   a:"Take it seriously and stay warm. Let them know they are not alone and you are glad they are here. Keep The Trevor Project (1-866-488-7386, or text START to 678-678) and 988 handy. If you ever fear for a child's safety, reach out to their family and a professional right away. You do not carry this alone."},
+  {k:["genderqueer","nonbinary","non binary","they them","enby","in between","neither"],
+   t:"What does genderqueer or nonbinary mean?",
+   a:"It means a person does not feel fully like just \"a boy\" or just \"a girl.\" They might be both, in between, or neither. Many use \"they/them.\" It is real and it is settled: gender is a spectrum. The kind thing is simply to use the words they tell you."},
+  {k:["do","support","help them","be a good ally","what can i do","start"],
+   t:"What is the number one thing I can do?",
+   a:"Make your home a place where they feel completely normal and welcome. Use their name and pronouns, keep the snacks coming, have their back if anyone is unkind, and let them just be a kid. Belonging is built in ordinary, happy moments, not serious speeches."}
+];
+
+const CHIPS = [
+  "What if I use the wrong pronoun?",
+  "A child came out to me, what do I say?",
+  "How do I explain this to my own kids?",
+  "How do I know what pronouns to use?",
+  "What is the number one thing I can do?",
+  "What about family who don't understand?"
+];
+
+function norm(s){return (s||"").toLowerCase().replace(/[^a-z0-9 ]/g," ")}
+function score(query, item){
+  const q = norm(query); let s=0;
+  item.k.forEach(key=>{ if(q.includes(norm(key))) s+=key.split(" ").length*3; });
+  // token overlap fallback
+  const qt=q.split(/\s+/).filter(w=>w.length>3);
+  const hay=norm(item.t+" "+item.k.join(" "));
+  qt.forEach(w=>{ if(hay.includes(w)) s+=1; });
+  return s;
+}
+function answer(){
+  const q=document.getElementById('q').value.trim();
+  const box=document.getElementById('answer');
+  if(!q){ box.innerHTML=""; return; }
+  let best=null,bs=0;
+  QA.forEach(it=>{const sc=score(q,it); if(sc>bs){bs=sc;best=it;}});
+  if(best && bs>0){
+    box.innerHTML='<div class="ansCard"><h4>💜 '+best.t+'</h4><p>'+best.a+'</p><p style="font-size:13.5px;color:var(--soft);margin-bottom:0">Not quite it? Tap <b>Send this to Gordon &amp; Darby</b> and you will get a real, personal answer back.</p></div>';
+  } else {
+    box.innerHTML='<div class="ansCard"><h4>💌 Great question</h4><p>I do not have a pre-written answer for that one, and that is exactly what Gordon and Darby are here for. Tap <b>Send this to Gordon &amp; Darby</b> below and you will get a warm, personal reply.</p></div>';
+  }
+}
+function sendToGordon(){
+  const q=document.getElementById('q').value.trim() || "I have a question about supporting the trans and genderqueer kids in my world.";
+  const body=encodeURIComponent("Hi Gordon & Darby, question from Crystal: "+q);
+  // try SMS to Gordon first, fall back to email
+  window.location.href="sms:+18184727283&body="+body;
+  toast("Opening a message to Gordon. If it does not open, just text him. 💜");
+}
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3600);
+}
+/* build chips */
+const chipWrap=document.getElementById('chips');
+CHIPS.forEach(c=>{
+  const el=document.createElement('span'); el.className='chip'; el.textContent=c;
+  el.onclick=()=>{document.getElementById('q').value=c; answer(); document.getElementById('q').scrollIntoView({block:'center'});};
+  chipWrap.appendChild(el);
+});
+/* build FAQ accordion from same library */
+const faqPick=["A child just came out to me. What do I say?","How do I explain this to my own kids?","What about other adults who don't understand?","Is a young person really old enough to know?","What if a kid seems to be really struggling?","What is the number one thing I can do?"];
+const faqList=document.getElementById('faqlist');
+QA.filter(it=>faqPick.includes(it.t)).forEach(it=>{
+  const d=document.createElement('details');
+  d.innerHTML='<summary><span class="em">💬</span> '+it.t+'</summary><div class="body"><p>'+it.a+'</p></div>';
+  faqList.appendChild(d);
+});
+/* enter key */
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')answer();});
+</script>
+</body>
+</html>
