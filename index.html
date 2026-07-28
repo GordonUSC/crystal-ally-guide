@@ -97,6 +97,28 @@
   footer{text-align:center; color:var(--soft); font-size:13px; padding:30px 20px 50px}
   .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(120px); background:var(--ink); color:#fff; padding:12px 20px; border-radius:12px; font-size:14px; z-index:100; transition:transform .3s}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  /* AHSOKA */
+  .ahsoka-card{position:relative; border:2px solid transparent; border-radius:18px; overflow:hidden;
+    background:linear-gradient(#fff,#fff) padding-box,
+      linear-gradient(135deg,#ffb347,#fff,var(--p4)) border-box; margin-bottom:16px; padding:20px 22px}
+  .ahsoka-card h3{margin:0 0 8px; font-size:20px; display:flex; align-items:center; gap:8px}
+  .ahsoka-card .q{font-style:italic; color:var(--ink); border-left:4px solid var(--p4); padding-left:12px; margin:10px 0}
+  .ahsoka-card .hint{font-size:13px; color:var(--soft); margin:12px 0 0}
+  .ahsoka-card .hint b{color:#e0902b}
+  /* SABER EASTER EGG */
+  .saber-egg{position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center;
+    background:radial-gradient(circle at center, rgba(22,17,44,.88), rgba(16,12,32,.97)); cursor:pointer}
+  .saber-egg.show{display:flex; animation:fadein .35s ease}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .saber{position:absolute; width:8px; border-radius:8px; background:linear-gradient(#fff,#eaf6ff);
+    box-shadow:0 0 18px 6px rgba(185,232,255,.9), 0 0 50px 16px rgba(120,200,255,.5); transform:scaleY(0)}
+  .saber.l{left:30%; top:8%; height:84%; transform-origin:bottom; animation:ignite .55s .1s forwards}
+  .saber.r{right:30%; top:8%; height:84%; transform-origin:top; animation:ignite .55s .28s forwards}
+  @keyframes ignite{to{transform:scaleY(1)}}
+  .egg-msg{position:relative; z-index:2; max-width:460px; text-align:center; color:#fff; padding:26px}
+  .egg-msg .qt{font-size:22px; font-weight:700; line-height:1.35; color:#eaf6ff; text-shadow:0 0 22px rgba(150,210,255,.55)}
+  .egg-msg .who{display:block; margin-top:12px; color:#ffb347; font-weight:700; letter-spacing:.04em}
+  .egg-msg small{display:block; margin-top:20px; color:#cfc7e8; font-size:13.5px; line-height:1.5}
 </style>
 </head>
 <body>
@@ -118,6 +140,14 @@
     <div class="card callout">
       <h3>First, a deep breath.</h3>
       <p>You are already doing the most important thing there is: you care, and you showed up to learn. Kids do not need a perfect adult. They need a safe one. That is you. The rest of this page is just tools, and you can take it one small piece at a time.</p>
+    </div>
+
+    <div class="ahsoka-card">
+      <h3>🤍 What would Ahsoka do?</h3>
+      <p>You already know. The apprentice the Council wrongly cast out, who walked away, chose her own name and forged her own white blades, and then spent the rest of her story showing up for the ones the galaxy had given up on.</p>
+      <p class="q">"In my life, when you find people who need your help, you help them. No matter what."</p>
+      <p style="margin:0">That is the whole job, Crystal. See the kid. Help the kid. No matter what. Ahsoka would have loved your table, and so do these kids.</p>
+      <p class="hint">Psst: there is a little something hidden on this page. Try typing <b>her name</b> anywhere. 🤍</p>
     </div>
   </section>
 
@@ -284,6 +314,7 @@
       <p>Crystal, I already saw you do this. Halsted Street, the boys, Eric marching his first parade, and you the steady middle of all of it. The kids in your kids' world already have exactly the mom they need. Not a perfect one. A safe one, a warm one, one who says yes.</p>
       <p>Faith and welcome are not two things you have to balance. In you, and in your family, they are already the same thing. This little guide is just a shelf you can reach for on the days it feels bigger than you. It never will be. You have got this, and you have me and Darby a text away.</p>
       <div class="sig">LYMI, Gordon</div>
+      <p style="font-size:13.5px; opacity:.8; margin:16px auto 0; max-width:480px">P.S. You are the Ahsoka of this story, Crystal. The one who walks her own path, keeps the faith, and never once turns away a kid who needs her. May the Force, and a whole lot of love, be with you. 🤍</p>
     </div>
   </section>
 
@@ -294,6 +325,16 @@
 </footer>
 
 <div class="toast" id="toast"></div>
+
+<div class="saber-egg" id="saberEgg" onclick="this.classList.remove('show')">
+  <div class="saber l"></div>
+  <div class="saber r"></div>
+  <div class="egg-msg">
+    <div class="qt">"This is going to be quite a ride."</div>
+    <span class="who">— Ahsoka Tano 🤍</span>
+    <small>Gordon knew you would find this one, Snips. Two white blades, forged from a broken past into something that protects people. That is you. Now go say yes to a kid.<br><br>(tap anywhere to close)</small>
+  </div>
+</div>
 
 <script>
 /* ---------- Q&A LIBRARY ---------- */
@@ -392,6 +433,18 @@ QA.filter(it=>faqPick.includes(it.t)).forEach(it=>{
 });
 /* enter key */
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')answer();});
+/* ---------- Ahsoka easter egg: type her name (or "snips") anywhere ---------- */
+let eggBuf="";
+window.addEventListener('keydown',e=>{
+  if(e.key && e.key.length===1){ eggBuf=(eggBuf+e.key.toLowerCase()).slice(-8); }
+  if(eggBuf.endsWith('ahsoka')||eggBuf.endsWith('snips')){
+    eggBuf="";
+    const egg=document.getElementById('saberEgg');
+    egg.classList.remove('show'); void egg.offsetWidth; egg.classList.add('show');
+    clearTimeout(window._eggT);
+    window._eggT=setTimeout(()=>egg.classList.remove('show'),7000);
+  }
+});
 </script>
 </body>
 </html>
